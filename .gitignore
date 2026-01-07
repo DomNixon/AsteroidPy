@@ -11,3 +11,4 @@ wheels/
 
 #Boot.dev 
 game_state.jsonl
+game_event.jsonl
