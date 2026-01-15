@@ -13,17 +13,8 @@ class Asteroid(CircleShape):
         self.rect = pygame.Rect(x - radius, y - radius, radius * 2, radius *2)
 
     def draw(self, screen):
-        pygame.draw.circle(screen, "white", (self.x, self.y),self.radius, LINE_WIDTH)
+        pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
 
     def update(self, dt):
         # Calculate the change in position vector
-        delta_position = self.velocity * dt 
-        
-        # Update the x position using only the x component of the change
-        self.x += delta_position.x 
-        
-        # Update the y position using only the y component of the change
-        self.y += delta_position.y 
-        
-        # Crucially, update the pygame rect's center for drawing/collision
-        self.rect.center = (self.x, self.y)
+        self.position += self.velocity * dt
